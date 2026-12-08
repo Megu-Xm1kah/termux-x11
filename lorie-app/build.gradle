@@ -13,11 +13,11 @@ abstract class VerifySharedUidProcess extends DefaultTask {
         def root = new XmlSlurper(false, false).parse(manifest.get().asFile)
         def appProcess = root.application.@'android:process'.text()
         def offenders = ['activity', 'activity-alias', 'service', 'receiver', 'provider'].collectMany { type ->
-            root.application."$type".findAll { (it.@'android:process'.text() ?: appProcess) != 'ai.antigem' }
+            root.application."$type".findAll { (it.@'android:process'.text() ?: appProcess) != 'kirino.moe' }
                 .collect { "$type ${it.@'android:name'}" }
         }
         if (!offenders.isEmpty())
-            throw new GradleException("sharedUid components must run in process ai.antigem: ${offenders.join(', ')}")
+            throw new GradleException("sharedUid components must run in process kirino.moe: ${offenders.join(', ')}")
     }
 }
 
@@ -26,9 +26,9 @@ android {
     compileSdkVersion 34
     ndkVersion termuxX11NdkVersion
     defaultConfig {
-        applicationId "ai.antigem.x11"
+        applicationId "kirino.moe.x11"
         // AntiGem's package: its RUN_COMMAND permission guards X11's receivers (debug AntiGem is ai.antidev)
-        manifestPlaceholders.put('antigemApp', 'ai.antigem')
+        manifestPlaceholders.put('antigemApp', 'kirino.moe')
         minSdkVersion 24
         targetSdkVersion 34
         versionCode 15
